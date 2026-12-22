@@ -1,0 +1,308 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "Receita semanal",
+    "description": "Registre um corte no dia 5 de janeiro e consulte a semana iniciada nessa data. Confira no CSV a receita diária e o total semanal."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:19663",
+      "description": "Execução local"
+    }
+  ],
+  "paths": {
+    "/revenue": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Criar registro",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        },
+                        "amount": {
+                          "type": "integer"
+                        },
+                        "payment": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "id": "e8203264-8f75-47c5-bc67-6d72d3c740cf",
+                  "value": {
+                    "title": "Corte",
+                    "date": "2026-01-05",
+                    "amount": 30,
+                    "payment": "card"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "integer"
+                  },
+                  "payment": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "title": "Corte",
+                "date": "2026-01-05",
+                "amount": 30,
+                "payment": "card"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Listar registros",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "date": {
+                            "type": "string"
+                          },
+                          "amount": {
+                            "type": "integer"
+                          },
+                          "payment": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": [
+                  {
+                    "key": "e8203264-8f75-47c5-bc67-6d72d3c740cf",
+                    "value": {
+                      "title": "Corte",
+                      "date": "2026-01-05",
+                      "amount": 30,
+                      "payment": "card"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/revenue/{id}": {
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Consultar por ID",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "integer"
+                    },
+                    "payment": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "title": "Corte",
+                  "date": "2026-01-05",
+                  "amount": 30,
+                  "payment": "card"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Atualizar dados",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "integer"
+                  },
+                  "payment": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "title": "Corte",
+                "date": "2026-01-05",
+                "amount": 30,
+                "payment": "card"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Remover registro",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/revenue/report": {
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Exportar os sete dias em CSV",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "day,total\n2026-01-05,30\n2026-01-06,0\n2026-01-07,0\n2026-01-08,0\n2026-01-09,0\n2026-01-10,0\n2026-01-11,0\nWeek,30\n"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2026-01-05",
+            "required": true
+          }
+        ]
+      }
+    }
+  }
+}
